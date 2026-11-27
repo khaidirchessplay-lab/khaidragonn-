@@ -1,6 +1,10 @@
 package com.khaidragon.eldoradoalert
 
-import android.app.*
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.app.Service
 import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.os.Build
@@ -9,7 +13,11 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import com.sun.mail.imap.IMAPFolder
 import java.util.Properties
-import javax.mail.*
+import javax.mail.Folder
+import javax.mail.Message
+import javax.mail.Part
+import javax.mail.Session
+import javax.mail.UIDFolder
 import javax.mail.internet.MimeMultipart
 
 /** Pantau Gmail (IMAP) di latar belakang dan bunyikan alarm bila order Eldorado masuk. */
