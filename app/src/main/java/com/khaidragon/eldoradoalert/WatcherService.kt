@@ -63,6 +63,7 @@ class WatcherService : Service() {
             .setSmallIcon(android.R.drawable.ic_dialog_info)
             .setContentTitle("Eldorado Alert")
             .setContentText(text)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(text))
             .setOngoing(true)
             .setContentIntent(open)
             .build()
@@ -78,8 +79,8 @@ class WatcherService : Service() {
                 watch()
             } catch (e: InterruptedException) {
                 return
-            } catch (e: Exception) {
-                status("Ralat: ${e.message?.take(60)} - cuba semula")
+            } catch (e: Throwable) {
+                status("Ralat: ${e.javaClass.simpleName} ${e.message?.take(80)}")
                 try { Thread.sleep(15_000) } catch (_: InterruptedException) { return }
             }
         }
@@ -99,6 +100,7 @@ class WatcherService : Service() {
             put("mail.imaps.timeout", "30000")
         }
         val store = Session.getInstance(props).getStore("imaps")
+        status("Menyambung ke Gmail...")
         store.connect("imap.gmail.com", user, pass)
         val folder = store.getFolder("INBOX") as IMAPFolder
         folder.open(Folder.READ_ONLY) // READ_ONLY: emel kekal "belum dibaca"
